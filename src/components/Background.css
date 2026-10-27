@@ -1,0 +1,68 @@
+.uscapes-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  filter: blur(120px);
+  opacity: 0.6;
+  will-change: transform;
+  transform: translate3d(0,0,0);
+  mix-blend-mode: normal;
+}
+
+/* Exact Neuropod-style blue blob with swaying animation */
+.b1 { 
+  width: 70vmax;
+  height: 90vmax;
+  background: 
+    radial-gradient(ellipse at 40% 30%, rgba(100, 150, 255, 0.8), transparent 50%),
+    radial-gradient(ellipse at 60% 70%, rgba(120, 130, 255, 0.6), transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(80, 140, 255, 0.7), rgba(100, 120, 255, 0.4) 40%, rgba(120, 100, 255, 0.2) 60%, transparent 80%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  animation: sway 8s ease-in-out infinite; 
+}
+
+.b2 { 
+  width: 65vmax;
+  height: 85vmax;
+  background: 
+    radial-gradient(ellipse at 50% 40%, rgba(100, 120, 255, 0.5), transparent 55%),
+    radial-gradient(ellipse at 50% 50%, rgba(90, 140, 255, 0.4), rgba(110, 130, 255, 0.2) 45%, transparent 75%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+  animation: sway 10s ease-in-out infinite reverse; 
+  opacity: 0.4;
+}
+
+@keyframes sway {
+  0%, 100% { 
+    transform: translate(-50%, -50%) translateX(0) translateY(0) scale(1) rotate(0deg); 
+  }
+  25% { 
+    transform: translate(-50%, -50%) translateX(3vmax) translateY(-2vmax) scale(1.05) rotate(2deg); 
+  }
+  50% { 
+    transform: translate(-50%, -50%) translateX(0) translateY(-3vmax) scale(1.08) rotate(0deg); 
+  }
+  75% { 
+    transform: translate(-50%, -50%) translateX(-3vmax) translateY(-2vmax) scale(1.05) rotate(-2deg); 
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob { 
+    animation: none !important; 
+  }
+}
+
